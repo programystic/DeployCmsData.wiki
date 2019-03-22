@@ -60,3 +60,26 @@ order by umbracoNode.text
   "id": "umb://media/14fde3c7c1794bb9ac4469feca3ad6ce"
 }
 ```
+
+## Umbraco 8.0
+v8 Doesn't use individual Pre Values anymore.
+
+Json is all in one field, _config_, in the umbracoDataType table.
+
+```sql
+select umbracoNode.Text, umbracoDataType.* from umbracoDataType
+inner Join UmbracoNode on UmbracoNode.Id = umbracoDataType.NodeId
+where propertyEditorAlias = 'Umbraco.MultiNodeTreePicker'
+```
+### Content with start item
+```json
+{"startNode":{"type":"content","query":null,"id":"umb://document/89fc8a013df948eb9f38b39e68dd6329"},"filter":null,"minNumber":0,"maxNumber":0,"showOpenButton":false}
+```
+### Content with filter
+```json
+{"startNode":{"type":"content","query":"$parent/newsArticle","id":null},"filter":null,"minNumber":0,"maxNumber":0,"showOpenButton":false}
+```
+### Media with start node
+```json
+{"startNode":{"type":"media","query":null,"id":"umb://media/9b6862d936c74624ab27dfc4060ce6ac"},"filter":null,"minNumber":0,"maxNumber":0,"showOpenButton":false}
+```
