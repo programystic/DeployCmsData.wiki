@@ -8,27 +8,50 @@ where propertyEditorAlias = 'Umbraco.MultiNodeTreePicker'
 order by umbracoNode.text
 ```
 ### Content with start item
+_startNode:_
 ```json
 {
   "type": "content",
   "id": 1462
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
+showEditButton: _0_  
+showPathOnHover: _0_  
 
 ### Content with filter
+_startNode:_
 ```json
 {
   "type": "content",
   "query": "$parent/newsArticle"
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
+showEditButton: _0_  
+showPathOnHover: _0_  
+
 ### Media with start node
+_startNode:_
 ```json
 {
   "type": "media",
   "id": 1471
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
+showEditButton: _0_  
+showPathOnHover: _0_  
+
 ## Umbraco 7.6 / 7.13
 ```sql
 select umbracoNode.text, CmsDataTypePreValues.alias, CmsDataTypePreValues.value  
@@ -39,31 +62,46 @@ where propertyEditorAlias = 'Umbraco.MultiNodeTreePicker2'
 order by umbracoNode.text
 ```
 ### Content with start item
+startNode:
 ```json
 {
   "type": "content",
   "id": "umb://document/a91f6fead9024d78b422cf2290b18edd"
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
 
 ### Content with filter
+startNode:
 ```json
 {
   "type": "content",
   "query": "$parent/newsArticle"
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
+
 ### Media with start node
+startNode
 ```json
 {
   "type": "media",
   "id": "umb://media/14fde3c7c1794bb9ac4469feca3ad6ce"
 }
 ```
+filter: _null_  
+minNumber: _null_  
+maxNumber: _null_  
+showOpenButton: _0_  
 
 ## Umbraco 8.0
-v8 Doesn't use individual Pre Values anymore.
-
+v8 Doesn't use individual Pre Values anymore.   
 Json is all in one field, _config_, in the umbracoDataType table.
 
 ```sql
